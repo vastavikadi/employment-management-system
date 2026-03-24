@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title: 'Departments' }) %>
+
+<div class="page-head">
+  <h2>Departments</h2>
+  <a class="btn" href="/departments/new">Add Department</a>
+</div>
+
+<% if (typeof deleteError !== 'undefined') { %>
+  <p class="error"><%= deleteError %></p>
+<% } %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% departments.forEach((department) => { %>
+      <tr>
+        <td><%= department.name %></td>
+        <td><%= department.description || '-' %></td>
+        <td class="actions-row">
+          <a class="btn small" href="/departments/<%= department._id %>/edit">Edit</a>
+          <form action="/departments/<%= department._id %>?_method=DELETE" method="POST">
+            <button class="btn small danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'New Department' }) %>
+
+<section class="card">
+  <h2>Create Department</h2>
+  <% if (errors) { %>
+    <p class="error"><%= errors %></p>
+  <% } %>
+
+  <form action="/departments" method="POST" class="form-grid">
+    <label>Name</label>
+    <input type="text" name="name" value="<%= formData.name || '' %>" required />
+
+    <label>Description</label>
+    <textarea name="description" rows="4"><%= formData.description || '' %></textarea>
+
+    <button class="btn" type="submit">Create Department</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>
