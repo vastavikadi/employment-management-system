@@ -1,0 +1,46 @@
+<%- include('../partials/header', { title: 'New Employee' }) %>
+
+<section class="card">
+  <h2>Create Employee</h2>
+  <% if (errors) { %>
+    <p class="error"><%= errors %></p>
+  <% } %>
+
+  <% if (departments.length === 0) { %>
+    <p class="error">Create at least one department before adding employees.</p>
+  <% } %>
+
+  <form action="/employees" method="POST" class="form-grid">
+    <label>First Name</label>
+    <input type="text" name="firstName" value="<%= formData.firstName || '' %>" required />
+
+    <label>Last Name</label>
+    <input type="text" name="lastName" value="<%= formData.lastName || '' %>" required />
+
+    <label>Email</label>
+    <input type="email" name="email" value="<%= formData.email || '' %>" required />
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="<%= formData.phone || '' %>" />
+
+    <label>Position</label>
+    <input type="text" name="position" value="<%= formData.position || '' %>" required />
+
+    <label>Salary</label>
+    <input type="number" name="salary" min="0" step="0.01" value="<%= formData.salary || '' %>" required />
+
+    <label>Department</label>
+    <select name="department" required>
+      <option value="">Select Department</option>
+      <% departments.forEach((department) => { %>
+        <option value="<%= department._id %>" <%= String(formData.department) === String(department._id) ? 'selected' : '' %>>
+          <%= department.name %>
+        </option>
+      <% }) %>
+    </select>
+
+    <button class="btn" type="submit" <%= departments.length === 0 ? 'disabled' : '' %>>Create Employee</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>
